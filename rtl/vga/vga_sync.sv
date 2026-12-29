@@ -1,10 +1,3 @@
-輸入：clk、rst（同步高電位重置）
-輸出：
-hsync、vsync（Active Low）
-video_on（有效顯示區為 1，消隱區為 0）
-pixel_x（10-bit，輸出當前 h_cnt）
-pixel_y（10-bit，輸出當前 v_cnt）
-要求：用 localparam 定義各區段常數，遵守可合成寫法，並用 Makefile 執行 make lint TOP=vga_sync 確認無任何警告（-Wall 零錯誤）
 
 module vga_sync (
   input logic clk,rst,
@@ -54,7 +47,9 @@ module vga_sync (
     if(v_cnt == '0) v_active <='1;
     if(h_cnt == H_ACTIVE -1) h_active <= '0;
     
-    if(h_cnt==H_ACTIVE+H_FP-1) hsunc <='0;
+    if(h_cnt==H_ACTIVE+H_FP-1) hsync <='0;
     if(v_cnt ==V_ACTIVE+V_FP-1) vsync <= '0;
+    if(h_cnt==H_BP) hsync<='1;
+    if(v_cnt==V_BP) hsync<='1;
   end
 endmodule
