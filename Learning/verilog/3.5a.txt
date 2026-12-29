@@ -1,0 +1,32 @@
+Part A：微步驟推演
+
+請寫出以下兩條 2-Byte 指令從 T0 開始到結束（含 t_reset） 的每拍資料流與拉高的控制訊號：
+
+LDI imm（將指令後的立即數載入 ACC）
+JZ addr（flag_z == 1 時跳至 addr；flag_z == 0 時繼續執行下一條指令）
+
+T0 : PC -> MAR
+T1 : MEN[MAR] -> IR, PC ++, IR decode
+T2 : (2byte) PC -> MAR
+T3 : (LDI) MEN[MAR] -> ACC, T-reset =1, PC++
+
+T0: pc_out =1, mar_ld =1
+T1: mem_out =1, ir_ld =1, pc_inc =1
+T2: pc_out =1, mar_ld =1
+T3: mem_out=1,acc_ld=1,pc_inc=1,t-reset=1
+
+T0 : PC -> MAR
+T1 : MEN[MAR] -> IR, PC ++, IR decode, flag_z =1
+T2: PC->MAR,
+T3: MEN[MAR] -> PC, t_reset,
+
+z=1
+T0: pc_out =1, mar_ld =1
+T1: mem_out =1, ir_ld =1, pc_inc =1
+T2: pc_out =1, mar_ld =1
+T3: mem_out=1,pc_ld=1,t_reset=1
+
+z=0
+T0: pc_out =1, mar_ld =1
+T1: mem_out =1, ir_ld =1, pc_inc =1
+T2: pc_inc=1,t_reset=1

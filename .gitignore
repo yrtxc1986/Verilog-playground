@@ -1,0 +1,17 @@
+# Verilator build outputs & waveforms
+sim/obj_dir*/
+sim/*.vcd
+sim/*.fst
+sim/*.log
+
+# Compiled objects / binaries
+*.o
+*.d
+*.a
+*.out
+
+# Editor & OS temporary files
+.cache/
+*.swp
+*~
+.DS_Store

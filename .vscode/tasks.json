@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Verilator: Build & Run Sim (Default)",
+      "type": "shell",
+      "command": "make sim",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Verilator: Build & Run Sim (Choose Module)",
+      "type": "shell",
+      "command": "make sim TOP=${input:topModule}",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Verilator: Build & Run SDL2 Interactive Sim",
+      "type": "shell",
+      "command": "make sim TOP=${input:topModule} SDL=1 TRACE=0",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Verilator: Lint All RTL",
+      "type": "shell",
+      "command": "make lint-all",
+      "group": "test",
+      "problemMatcher": []
+    },
+    {
+      "label": "Verilator: Open Waveform (GTKWave)",
+      "type": "shell",
+      "command": "make wave TOP=${input:topModule}",
+      "problemMatcher": []
+    },
+    {
+      "label": "Verilator: Clean All",
+      "type": "shell",
+      "command": "make clean-all",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "topModule",
+      "type": "promptString",
+      "description": "Top SystemVerilog module name (without .sv, e.g. counter, alu, pc, top)",
+      "default": "counter"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+module pc (
+    input wire clk,
+    input wire rst,
+    input wire load,
+    input wire inc,
+    input wire [7:0] d,
+    output reg [7:0] q
+  );
+  always @(posedge clk) begin
+     if(rst)
+       q <= 8'b0000_0000;
+     else if (load)
+        q <= load;
+     else if (inc)
+        q <= q+ 8'b1;
+  end
+
+endmodule

@@ -1,0 +1,7 @@
+假設執行前 PC = 0x02，A = 0x88, MEM[0x02] = 0x30（ADD）、MEM[0x03] = 0x30、MEM[0x80] = 0x05：
+
+T0：MAR ← PC（位址線指向 0x02）
+T1：IR ← MEM[MAR]（鎖住 0x30 給 CU），同時 PC ← PC + 1（0x03）
+T2：MAR ← PC（位址線指向 0x03）
+T3：MAR ← MEM[MAR]（讀出 Operand 0x30 直接鎖進 MAR），同時 PC ← PC + 1（0x04，已指好下一條指令）
+T4 : MEM[MAR] <- ACC
