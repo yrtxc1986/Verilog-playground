@@ -12,10 +12,10 @@
 | **一、數位邏輯基礎** | 組合／序向邏輯、二補數、基本建構元件 | 5 / 5 | 0 | 0 | **已完成** |
 | **二、SystemVerilog 核心與 C TB** | 可合成 `.sv` 寫法、模組化、Verilator + C TB 除錯 | 7 / 7 | 0 | 0 | **已完成** |
 | **三、8-bit CPU 架構與核心** | 匯流排、ISA、PC / ALU / CU / RAM 原理 | 6 / 6 | 0 | 0 | **已完成** |
-| **四、VGA 與鍵盤原理** | VGA 時序縮放、VRAM、鍵盤輸入介面 | 1 / 4 | 1 | 2 | 進行中 |
+| **四、VGA 與鍵盤原理** | VGA 時序縮放、VRAM、鍵盤輸入介面 | 2 / 4 | 1 | 1 | 進行中 |
 | **五、SystemVerilog + C 協同模擬** | Java→C 銜接、Verilator 建置、虛擬顯示器與鍵盤 | 0 / 4 | 0 | 4 | 從 0 開始（有 Java 底子） |
 | **六、第一階段實作里程碑** | 規格定案至完整互動系統驗證 | 1 / 5 | 0 | 4 | 進行中 |
-| **總計** | | **20 / 31** | **1** | **10** | **65%** |
+| **總計** | | **21 / 31** | **1** | **9** | **68%** |
 
 > 狀態標記：`[ ]` 從 0 開始 / 未完成 ｜ `[-]` 有基礎，需補強加深 ｜ `[x]` 已掌握
 
@@ -67,7 +67,7 @@
 ## 四、VGA 顯示與鍵盤輸入原理
 
 - [x] **4.1 VGA 標準時序**：已掌握 640×480@60Hz 四區段時序（Active / FP / Sync / BP）、像素時脈與掃描線時間計算，並以全相等比較（`==`）＋ D-FF 無毛刺架構完成 `rtl/vga/vga_sync.sv`（通過 Verilator Lint）
-- [ ] **4.2 掃描倍頻與低解析度縮放（Line Doubler）**：掌握以 Line Buffer 將 NES 原生 256×240@60Hz 放大 2 倍為 512×480（左右補黑邊置中）輸出標準 VGA 640×480@60Hz
+- [x] **4.2 掃描倍頻與低解析度縮放（Line Doubler）**：已掌握 256×240 → 512×480（左右 64px 黑邊置中）2× 縮放與乒乓雙行緩衝器（Ping-Pong Line Buffer）架構，並以免減法器／免大小比較器方式實作 `rtl/vga/vga_line_doubler.sv`（通過 Verilator Lint）
 - [ ] **4.3 NES PPU 與視訊記憶體（VRAM）架構**：理解 Pattern Table（CHR）、Nametable/Attribute、OAM（64 Sprites）、Palette RAM（64 色 LUT → RGB444）、`$2000–$2007` MMIO、OAM DMA 與 VBlank NMI 協調機制
 - [-] **4.4 鍵盤與手把輸入機制**：已有 MMIO 輪詢基礎；需完整串通 NES 手把移位暫存器（`$4016`）與通用鍵盤 ASCII MMIO（`$4020–$4021`）雙軌讀取流程
 
@@ -114,3 +114,4 @@
 | 2026-12-28 | 完成 3.6 並結業模組三 | 掌握 RAM/ROM 讀寫時序取捨、`$readmemh` 載入、極簡邏輯閘位址解碼（`NOR` 防撞區）與 GPIO 概念對應，手寫 `ram` + `rom_128` + `io` + `mem_system` 過關；模組三 6/6 完成，總進度 18/31（58%）。 |
 | 2026-12-28 | 完成 M1 規格定案 | 採方案 3：第一／二階段實作完整 MOS 6502（Ricoh 2A03，無 BCD／不含 APU）＋ NES PPU（2C02 風格，256×240）經 2× Line Doubler 輸出標準 VGA 640×480@60Hz（RGB444），搭配 `$4016` 手把＋`$4020–$4021` 鍵盤雙軌輸入；第三階段聚焦 CPU 核心模組純三極管半實物聯調。已同步更新 `README.md` 與 `stage3_checklist.md`；總進度 19/31（61%）。 |
 | 2026-12-29 | 完成 4.1 VGA 標準時序 | 掌握 640×480@60Hz 水平／垂直四區段時序、幀率與掃描線時間換算，並主動採用全 `==` ＋ 1-bit D-FF（`h_active` / `v_active` / `hsync` / `vsync`）免大小比較器、無毛刺設計完成 `rtl/vga/vga_sync.sv`，通過 `make lint TOP=vga_sync`；總進度 20/31（65%）。 |
+| 2026-12-30 | 完成 4.2 掃描倍頻與低解析度縮放（Line Doubler） | 掌握 256×240 → 512×480（左右 64px 黑邊置中）2× 縮放與乒乓雙行緩衝器（Ping-Pong Line Buffer）原理，以 512×12 單陣列 `{sel, x}` 定址、`pixel_y[1]` 兩線翻轉及 `nes_on` + `nes_x` 免減法器計數器完成 `rtl/vga/vga_line_doubler.sv`，通過 `make lint TOP=vga_line_doubler`；總進度 21/31（68%）。 |
