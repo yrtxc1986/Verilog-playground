@@ -2,5 +2,10 @@
   "verilog.linting.linter": "verilator",
   "verilog.linting.verilator.arguments": "-Wall -Irtl -Irtl/cpu -Irtl/ppu -Irtl/vga -Irtl/io -Irtl/mem",
   "verilog.linting.path": "/usr/bin/verilator",
+  "verilog.formatting.systemVerilog.formatter": "verible-verilog-format",
+  "verilog.formatting.veribleVerilogFormatter.path": "/home/arch/.local/bin/verible-verilog-format",
+  "[systemverilog]": {
+    "editor.defaultFormatter": "mshr-h.veriloghdl"
+  },
   "clangd.arguments": ["--header-insertion=never"]
 }
