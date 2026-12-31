@@ -12,10 +12,10 @@
 | **一、數位邏輯基礎** | 組合／序向邏輯、二補數、基本建構元件 | 5 / 5 | 0 | 0 | **已完成** |
 | **二、SystemVerilog 核心與 C TB** | 可合成 `.sv` 寫法、模組化、Verilator + C TB 除錯 | 7 / 7 | 0 | 0 | **已完成** |
 | **三、8-bit CPU 架構與核心** | 匯流排、ISA、PC / ALU / CU / RAM 原理 | 6 / 6 | 0 | 0 | **已完成** |
-| **四、VGA 與鍵盤原理** | VGA 時序縮放、VRAM、鍵盤輸入介面 | 2 / 4 | 1 | 1 | 進行中 |
+| **四、VGA 與鍵盤原理** | VGA 時序縮放、基礎 VRAM、NES PPU、鍵盤介面 | 2 / 5 | 1 | 2 | 進行中 |
 | **五、SystemVerilog + C 協同模擬** | Java→C 銜接、Verilator 建置、虛擬顯示器與鍵盤 | 0 / 4 | 0 | 4 | 從 0 開始（有 Java 底子） |
 | **六、第一階段實作里程碑** | 規格定案至完整互動系統驗證 | 1 / 5 | 0 | 4 | 進行中 |
-| **總計** | | **21 / 31** | **1** | **9** | **68%** |
+| **總計** | | **21 / 32** | **1** | **10** | **66%** |
 
 > 狀態標記：`[ ]` 從 0 開始 / 未完成 ｜ `[-]` 有基礎，需補強加深 ｜ `[x]` 已掌握
 
@@ -26,8 +26,8 @@
 1. **快速補強數位邏輯（1.2–1.5）**：已完成（二補數、全加器、旗標、計數器與匯流排概念）。
 2. **攻克 SystemVerilog 核心與 Verilator C TB（2.1–2.7）**：已完成（SystemVerilog 核心語法、階層模組化與 Verilator + C 風格 TB 波形除錯）。
 3. **定規格並實作 CPU（3.1–3.6 → M1–M3）**：3.1–3.6 與 M1（NES 6502 + PPU → VGA 規格定案）已完成；接下來推進 M2–M3（6502 核心元件與整合實作），或同步學習模組四（VGA 與 NES PPU 原理）。
-4. **VGA 時序 + C 協同模擬（4.1–4.3、5.1–5.3 → M4）**：從 0 學 VGA 時序，同步補上「Java 轉 C 最小必備知識（指標、標頭、編譯、SDL2）」並以 Verilator 整合虛擬顯示器。
-5. **鍵盤輸入與全系統整合（4.4、5.4 → M5）**：完善 MMIO 輪詢讀取，完成端到端互動展示。
+4. **VGA 時序 + C 協同模擬（4.1–4.4、5.1–5.3 → M4）**：已完成 4.1–4.2；先完成一般基礎 VGA 顯示（4.3：文字／點陣模式、Font ROM、雙埠 RAM，練習放 `Learning/`）再推進 NES PPU（4.4），並同步補上「Java 轉 C 最小必備知識（指標、標頭、編譯、SDL2）」以 Verilator 整合虛擬顯示器。
+5. **鍵盤輸入與全系統整合（4.5、5.4 → M5）**：完善 MMIO 輪詢讀取，完成端到端互動展示。
 
 ---
 
@@ -68,8 +68,9 @@
 
 - [x] **4.1 VGA 標準時序**：已掌握 640×480@60Hz 四區段時序（Active / FP / Sync / BP）、像素時脈與掃描線時間計算，並以全相等比較（`==`）＋ D-FF 無毛刺架構完成 `rtl/vga/vga_sync.sv`（通過 Verilator Lint）
 - [x] **4.2 掃描倍頻與低解析度縮放（Line Doubler）**：已掌握 256×240 → 512×480（左右 64px 黑邊置中）2× 縮放與乒乓雙行緩衝器（Ping-Pong Line Buffer）架構，並以免減法器／免大小比較器方式實作 `rtl/vga/vga_line_doubler.sv`（通過 Verilator Lint）
-- [ ] **4.3 NES PPU 與視訊記憶體（VRAM）架構**：理解 Pattern Table（CHR）、Nametable/Attribute、OAM（64 Sprites）、Palette RAM（64 色 LUT → RGB444）、`$2000–$2007` MMIO、OAM DMA 與 VBlank NMI 協調機制
-- [-] **4.4 鍵盤與手把輸入機制**：已有 MMIO 輪詢基礎；需完整串通 NES 手把移位暫存器（`$4016`）與通用鍵盤 ASCII MMIO（`$4020–$4021`）雙軌讀取流程
+- [ ] **4.3 一般基礎 VGA 顯示（VRAM / 文字模式 / 點陣 Framebuffer）**：理解文字模式（VRAM ASCII + Font ROM 查表）與點陣 Framebuffer 差異、雙埠 RAM（Dual-Port RAM）讀寫協調與 VBlank 更新防撕裂（概念實作練習放 `Learning/`）
+- [ ] **4.4 NES PPU 與視訊記憶體（VRAM）架構**：理解 Pattern Table（CHR）、Nametable/Attribute、OAM（64 Sprites）、Palette RAM（64 色 LUT → RGB444）、`$2000–$2007` MMIO、OAM DMA 與 VBlank NMI 協調機制
+- [-] **4.5 鍵盤與手把輸入機制**：已有 MMIO 輪詢基礎；需完整串通 NES 手把移位暫存器（`$4016`）與通用鍵盤 ASCII MMIO（`$4020–$4021`）雙軌讀取流程
 
 ---
 
@@ -115,3 +116,4 @@
 | 2026-12-28 | 完成 M1 規格定案 | 採方案 3：第一／二階段實作完整 MOS 6502（Ricoh 2A03，無 BCD／不含 APU）＋ NES PPU（2C02 風格，256×240）經 2× Line Doubler 輸出標準 VGA 640×480@60Hz（RGB444），搭配 `$4016` 手把＋`$4020–$4021` 鍵盤雙軌輸入；第三階段聚焦 CPU 核心模組純三極管半實物聯調。已同步更新 `README.md` 與 `stage3_checklist.md`；總進度 19/31（61%）。 |
 | 2026-12-29 | 完成 4.1 VGA 標準時序 | 掌握 640×480@60Hz 水平／垂直四區段時序、幀率與掃描線時間換算，並主動採用全 `==` ＋ 1-bit D-FF（`h_active` / `v_active` / `hsync` / `vsync`）免大小比較器、無毛刺設計完成 `rtl/vga/vga_sync.sv`，通過 `make lint TOP=vga_sync`；總進度 20/31（65%）。 |
 | 2026-12-30 | 完成 4.2 掃描倍頻與低解析度縮放（Line Doubler） | 掌握 256×240 → 512×480（左右 64px 黑邊置中）2× 縮放與乒乓雙行緩衝器（Ping-Pong Line Buffer）原理，以 512×12 單陣列 `{sel, x}` 定址、`pixel_y[1]` 兩線翻轉及 `nes_on` + `nes_x` 免減法器計數器完成 `rtl/vga/vga_line_doubler.sv`，通過 `make lint TOP=vga_line_doubler`；總進度 21/31（68%）。 |
+| 2026-12-31 | 調整模組四順序：新增 4.3 一般基礎 VGA 顯示 | 保留 NES PPU 學習（順延為 4.4），先補齊一般基礎 VGA 顯示（4.3：文字模式／Font ROM、點陣 Framebuffer、雙埠 RAM 讀寫協調，實作練習置於 `Learning/`）；總項目更新為 32 項，目前進度 21/32（66%）。 |
